@@ -3,7 +3,7 @@
 This sample shows the kind of review the skill produces. Prompt:
 
 ```
-Use apple-app-playbook to review RecordsView.swift and fix what fails the checklist.
+Use the app-design skill to review RecordsView.swift and fix what fails the checklist.
 ```
 
 ## Before

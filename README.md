@@ -3,36 +3,139 @@
 ![Apple App Playbook: teach your AI coding agent to build apps that feel like they belong on Apple platforms](assets/social-preview.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/format-Agent%20Skill-black.svg)](https://agentskills.io)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-black.svg)](https://agentskills.io)
 [![Release](https://img.shields.io/github/v/release/renthelautomations/apple-app-playbook)](https://github.com/renthelautomations/apple-app-playbook/releases)
 
-Apple App Playbook is an [Agent Skill](https://agentskills.io) for Claude Code, Codex, Cursor and any other agent that supports skills. While the agent plans, builds and reviews your iOS, iPadOS, macOS, watchOS, tvOS or visionOS app, it applies Apple's design principles and Human Interface Guidelines (HIG).
+**Build an Apple app with your AI agent, from first idea to App Store to version 2.**
 
-Install it once. The agent uses it every time you work on an Apple app.
+Apple App Playbook is a set of [Agent Skills](https://agentskills.io) for Claude Code, Codex, Cursor and other agents that support skills. It guides beginner and intermediate builders through every phase of making an iOS app: validating the idea, designing and prototyping, building, onboarding and paywalls, shipping, and growing with updates.
+
+It's built from Apple's design guidance, WWDC sessions, Apple's agentic coding series, and lessons from builders who ship real apps. It works alongside Xcode's own agent tools.
 
 ```bash
 npx skills add renthelautomations/apple-app-playbook
 ```
 
-Using Claude Code or Codex? See [Quick start](#quick-start) for other ways to install.
+Using Claude Code or Codex? See [Quick start](#quick-start).
 
 ---
 
 ## Why
 
-AI agents write Swift that compiles and runs. The result often still feels wrong on Apple platforms:
+AI agents can produce an app that runs in an afternoon. Making one that people keep, pay for and recommend is harder:
 
-- Permission prompts fire at launch, before people know what the app does.
-- Deletes happen with no undo and no confirmation.
-- Custom icons and controls replace the system ones people already know.
-- Layouts break with Dynamic Type, dark mode or rotation.
-- Features get added because they're possible, not because people need them.
+- Ideas are too broad, so the app does many things poorly.
+- Permission prompts fire at launch, deletes have no undo, and custom controls replace the ones people know.
+- Secret API keys end up inside the app, and payments skip In-App Purchase.
+- Onboarding lists features instead of reaching the "aha" moment, and paywalls rely on tricks.
+- The first submission gets rejected, and nobody knows what to measure after launch.
 
-This skill gives the agent clear rules and a review checklist, so these problems get caught before you ship.
+The playbook gives your agent a step-by-step process and the checks for each phase, so these problems get caught before they cost you.
 
-### Example: a weather app asks for location
+## The lifecycle
 
-**Without the skill**, the prompt appears at launch, before people have seen anything:
+| Phase | Skill | What the agent helps you do |
+|---|---|---|
+| Start | [`apple-app-playbook`](skills/apple-app-playbook/SKILL.md) | Find where you are, and set the working rules: plan first, Git, small validated steps |
+| 1. Idea | [`app-idea`](skills/app-idea/SKILL.md) | Niche down, study competitors' flows and reviews, define the core action and one metric |
+| 2. Design | [`app-design`](skills/app-design/SKILL.md) | Structure and navigation, prototype 10 directions, HIG build rules, 15-item review checklist |
+| 3. Build | [`app-build`](skills/app-build/SKILL.md) | SwiftUI or Expo, data and backend, secrets, widgets and Live Activities, device testing |
+| 4. Engagement | [`app-engagement`](skills/app-engagement/SKILL.md) | Onboarding to the aha moment, honest paywalls, healthy retention |
+| 5. Ship | [`app-ship`](skills/app-ship/SKILL.md) | TestFlight, store listing and screenshots, App Review red flags, submission |
+| 6. Grow | [`app-grow`](skills/app-grow/SKILL.md) | App Store Connect Analytics, marketing, the update loop, new iOS versions and devices |
+
+Each skill loads only when it's needed, and each one reads its detailed references only when the task calls for them.
+
+## Quick start
+
+### Claude Code (plugin)
+
+```
+/plugin marketplace add renthelautomations/apple-app-playbook
+/plugin install apple-app-playbook@apple-app-playbook
+```
+
+### Codex
+
+```bash
+git clone https://github.com/renthelautomations/apple-app-playbook.git /tmp/apple-app-playbook
+mkdir -p ~/.agents/skills && cp -R /tmp/apple-app-playbook/skills/* ~/.agents/skills/
+```
+
+Restart Codex after you install. Older Codex versions read `~/.codex/skills/` instead.
+
+### Cursor, Windsurf, Gemini CLI and other agents ([skills CLI](https://github.com/vercel-labs/skills))
+
+```bash
+npx skills add renthelautomations/apple-app-playbook
+```
+
+### One project only
+
+Copy the skills into the project and commit them to share with your team:
+
+```bash
+# Claude Code
+mkdir -p .claude/skills && cp -R /path/to/apple-app-playbook/skills/* .claude/skills/
+# Codex and other Agent Skills tools
+mkdir -p .agents/skills && cp -R /path/to/apple-app-playbook/skills/* .agents/skills/
+```
+
+### Agents without skill support
+
+Add this line to your `AGENTS.md`, `CLAUDE.md` or system prompt, and keep the `skills/` folder in your repo:
+
+```
+Before working on this app, read skills/apple-app-playbook/SKILL.md and follow the phase skill it points to.
+```
+
+## Works with Xcode
+
+The playbook covers process and product decisions. Apple's tools do the platform work. Use both:
+
+- **Xcode's MCP server** gives your agent live diagnostics, builds, tests, SwiftUI preview rendering and documentation search. Turn it on in Xcode's settings, then connect it, for example:
+
+  ```bash
+  claude mcp add --transport stdio xcode -- xcrun mcpbridge
+  ```
+
+- **Apple's agent skills** ship with Xcode (for example App Resizability for iPhone Duo and adaptive layout). Export them next to this playbook:
+
+  ```bash
+  xcrun agent skills export --output-dir ~/.claude/skills
+  ```
+
+Check Apple's documentation for the exact steps for your Xcode version and agent.
+
+## Try it
+
+```
+I have an idea for an app that helps freelancers track receipts. Start the apple-app-playbook.
+```
+
+```
+Use app-design to prototype 10 different home screens for my water tracker, with realistic data.
+```
+
+```
+Use app-build to add a Live Activity that shows today's water progress.
+```
+
+```
+Use app-engagement to redesign my onboarding and paywall. Conversion to trial is 2%.
+```
+
+```
+Use app-ship to get my app into TestFlight and prepare the App Store listing.
+```
+
+```
+My app has been live for a month. Use app-grow to decide what goes in version 1.1.
+```
+
+## Example: a weather app asks for location
+
+**Without the playbook**, the prompt appears at launch, before people have seen anything:
 
 ```swift
 @main
@@ -49,7 +152,7 @@ struct WeatherApp: App {
 }
 ```
 
-**With the skill**, the app explains what it gets from location access, and asks only when the person chooses to use it:
+**With the playbook**, the app explains what it gets from location access, and asks only when the person chooses to use it:
 
 ```swift
 struct ForecastView: View {
@@ -71,157 +174,55 @@ struct ForecastView: View {
 }
 ```
 
-## Quick start
-
-Pick your tool. Each method takes under a minute.
-
-### Claude Code
-
-```
-/plugin marketplace add renthelautomations/apple-app-playbook
-/plugin install apple-app-playbook@apple-app-playbook
-```
-
-### Codex
-
-```bash
-git clone https://github.com/renthelautomations/apple-app-playbook.git /tmp/apple-app-playbook
-mkdir -p ~/.agents/skills && cp -R /tmp/apple-app-playbook/skills/apple-app-playbook ~/.agents/skills/
-```
-
-Restart Codex after you install. Older Codex versions read `~/.codex/skills/` instead.
-
-### Cursor, Windsurf, Gemini CLI and other agents ([skills CLI](https://github.com/vercel-labs/skills))
-
-```bash
-npx skills add renthelautomations/apple-app-playbook
-```
-
-### One project only
-
-Copy the skill folder into the project. Commit it to share with your team.
-
-```bash
-# Claude Code
-mkdir -p .claude/skills && cp -R /path/to/apple-app-playbook/skills/apple-app-playbook .claude/skills/
-# Codex and other Agent Skills tools
-mkdir -p .agents/skills && cp -R /path/to/apple-app-playbook/skills/apple-app-playbook .agents/skills/
-```
-
-### Agents without skill support
-
-Add this line to your `AGENTS.md`, `CLAUDE.md` or system prompt, and keep the file in your repo:
-
-```
-Before designing or building UI, read and follow skills/apple-app-playbook/SKILL.md.
-```
-
-## Try it
-
-The skill loads on its own when the agent works on an Apple-platform app. You can also ask for it by name:
-
-```
-Build a settings screen for my SwiftUI habit tracker. Follow the apple-app-playbook skill.
-```
-
-```
-Use apple-app-playbook to review ContentView.swift and fix what fails the checklist.
-```
-
-```
-I want to add AI meal suggestions. Run the apple-app-playbook purpose check first.
-```
+See a full screen review in [examples/review-records-screen.md](examples/review-records-screen.md).
 
 ## What changes
 
-| Without the skill | With the skill |
+| Without the playbook | With the playbook |
 |---|---|
-| Asks for location, notifications and contacts on first launch | Asks for each permission when the feature needs it, and says why |
-| Deletes right away | Offers undo, and confirms only destructive actions |
-| Uses a custom trash icon for "archive" | Uses SF Symbols for their standard meaning |
-| Uses one layout for iPhone and Mac | Uses quick touch on iPhone, and menus, shortcuts and pointer precision on Mac |
-| Hard-codes fonts and colors | Uses Dynamic Type, semantic colors, dark mode and VoiceOver labels |
-| Shows AI output as fact | Adds previews, confirmations and guardrails for safety-critical output |
-| Builds every requested feature | Asks what each feature is for, and proposes cutting what has no purpose |
+| Builds a general app that does everything | Picks one painful problem and one core action, studies competitors first |
+| Builds the first design it thinks of | Prototypes 10 directions with realistic data, then picks one |
+| One huge change at the end | Small, tested, committed steps that you can review |
+| Asks for every permission at launch | Asks in context, after explaining the benefit |
+| Puts the AI API key in the app | Calls paid APIs from a backend; secrets never ship |
+| Uses Stripe for in-app subscriptions | Uses In-App Purchase, with honest trial terms and Restore Purchases |
+| Onboarding is a feature tour | Onboarding reaches the aha moment fast and personalizes with purpose |
+| Submits and hopes | Checks App Review red flags, tests in TestFlight, completes the listing |
+| Guesses what to build next | Reads analytics and reviews, watches real users, ships one focused update |
 
 ## What's inside
 
-The skill has three parts:
-
-1. **Purpose check.** Run before building any feature: what it gives people, what it costs them, and what to leave out.
-2. **Build rules.** Concrete, platform-specific rules for each principle.
-3. **Review checklist.** 15 items to check before calling a screen or feature done.
-
-The agent also reads focused references, only when the task needs them:
-
-| Reference | Covers |
-|---|---|
-| [Design principles](skills/apple-app-playbook/references/design-principles.md) | The eight principles from WWDC26 "Principles of great design" |
-| [Design foundations](skills/apple-app-playbook/references/design-foundations.md) | Information architecture, navigation, content and visual design, from WWDC25 |
-| [Navigation and layout](skills/apple-app-playbook/references/navigation-and-layout.md) | Tab bars, split views, sheets, search, size classes |
-| [SwiftUI patterns](skills/apple-app-playbook/references/swiftui-patterns.md) | Copyable code for undo, permissions, toolbars, adaptivity and feedback |
-| [Accessibility](skills/apple-app-playbook/references/accessibility.md) | VoiceOver, Dynamic Type, contrast, motion, and how to test |
-| [Liquid Glass](skills/apple-app-playbook/references/liquid-glass.md) | Adopting the iOS 26 / macOS 26 design system the right way |
-| [App Review red flags](skills/apple-app-playbook/references/app-review.md) | Common App Store rejection reasons to prevent while building |
-
-See a full sample review in [examples/review-records-screen.md](examples/review-records-screen.md).
-
-Every rule ties back to Apple's eight design principles:
-
-| Principle | In one line |
-|---|---|
-| **Purpose** | Build only what people truly value. |
-| **Agency** | Put people in control. Let them explore, and make it easy to undo. |
-| **Responsibility** | Protect privacy and safety, especially in AI features. |
-| **Familiarity** | Use metaphors and patterns people already know, consistently. |
-| **Flexibility** | Adapt to each device, context, ability and preference. |
-| **Simplicity** | Exactly enough: concise, clear, with strong hierarchy. |
-| **Craft** | Fast feedback, polished details, and keep improving over time. |
-| **Delight** | Pick the feeling you want people to have, and reinforce it throughout. |
-
-## How it works
-
-Agent Skills load in stages to keep your context small:
-
-1. The agent always sees the skill's short description, so it knows when the skill applies.
-2. When you work on an Apple app, it loads `SKILL.md` with the rules and checklist.
-3. It reads files in `references/` only when it needs more detail.
-
 ```
 apple-app-playbook/
-├── .claude-plugin/              # Claude Code plugin + marketplace manifests
-├── examples/                    # Sample reviews produced with the skill
-└── skills/apple-app-playbook/
-    ├── SKILL.md                 # Three questions, purpose check, build rules, checklist
-    └── references/              # Loaded on demand
-        ├── design-principles.md
-        ├── design-foundations.md
-        ├── navigation-and-layout.md
-        ├── swiftui-patterns.md
-        ├── accessibility.md
-        ├── liquid-glass.md
-        └── app-review.md
+├── .claude-plugin/                  # Claude Code plugin + marketplace manifests
+├── docs/sources.md                  # Every source, and where it is used
+├── examples/                        # Sample outputs
+└── skills/
+    ├── apple-app-playbook/          # Start here: lifecycle router + agentic working rules
+    ├── app-idea/                    # Niche, competitors, plan template
+    ├── app-design/                  # Principles, foundations, prototyping, accessibility, Liquid Glass
+    ├── app-build/                   # Agentic workflow, SwiftUI patterns, data, widgets, Expo
+    ├── app-engagement/              # Onboarding, paywalls, retention
+    ├── app-ship/                    # Submission, store listing, App Review red flags
+    └── app-grow/                    # Analytics, marketing, updates, new devices
 ```
 
 ## Contributing
 
-More guidance is added over time: WWDC sessions, HIG topics, and platform-specific patterns. Pull requests are welcome.
+New guidance is added regularly: WWDC sessions, Apple tech talks, and builder lessons. Pull requests are welcome.
 
-To add a new source:
+To add a source:
 
-1. Add one file to `skills/apple-app-playbook/references/` for each session or topic.
-2. Write it in your own words. Do not paste transcripts or copy Apple's text. Link the original source at the top.
-3. Add the file to the reference table in `SKILL.md`, with when to read it.
-4. If it adds a must-follow rule, add the rule to the build rules or the review checklist in `SKILL.md`. Keep `SKILL.md` short, and put detail in `references/`.
+1. Pick the phase it helps and add a file to that skill's `references/` folder.
+2. Write it in your own words and link the original. Don't paste transcripts or copy Apple's text.
+3. Mark single-creator claims (revenue, one A/B test) as reported, and correct anything that conflicts with Apple's rules.
+4. Link the file from that skill's `SKILL.md`, and add a row to [docs/sources.md](docs/sources.md).
 5. Bump `version` in `.claude-plugin/plugin.json`.
 
 ## Sources
 
-- [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
-- [WWDC26: Principles of great design](https://www.youtube.com/watch?v=Xa9L2yx_QH8)
-- [WWDC25: Design foundations from idea to interface](https://www.youtube.com/watch?v=dGcqqA3Sl-o)
-- [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+Built on Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/), [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), WWDC25 and WWDC26 sessions, Apple Developer's *Agentic coding practice* series, and videos from Jason Lee, App Breakdown, Mobbin and Code with Beto. Full list: [docs/sources.md](docs/sources.md).
 
 ## License
 
-[MIT](LICENSE). This is a community project, not affiliated with or endorsed by Apple Inc. Apple, iOS, iPadOS, macOS, watchOS, tvOS, visionOS and SF Symbols are trademarks of Apple Inc.
+[MIT](LICENSE). This is a community project, not affiliated with or endorsed by Apple Inc. Apple, iOS, iPadOS, macOS, watchOS, tvOS, visionOS, Xcode, TestFlight and SF Symbols are trademarks of Apple Inc.

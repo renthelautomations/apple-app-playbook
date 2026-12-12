@@ -5,7 +5,7 @@
     {
       "name": "apple-app-playbook",
       "source": "./",
-      "description": "Design and build guidance for Apple platform apps, based on Apple's design principles and HIG."
+      "description": "Build Apple apps end to end with an AI agent: idea, design, build, engagement, ship and grow. Based on Apple design guidance, WWDC sessions and proven builder workflows."
     }
   ]
 }

@@ -1,106 +1,54 @@
 ---
 name: apple-app-playbook
-description: Design and build guidance for apps on Apple platforms (iOS, iPadOS, macOS, watchOS, tvOS, visionOS). Use when planning, building, reviewing, or polishing an Apple app or any SwiftUI/UIKit/AppKit interface, including features, information architecture, onboarding, permissions, navigation, tab bars, toolbars, Liquid Glass, App Store review, destructive actions, AI features, accessibility, and UI polish.
+description: Start here for building an iOS, iPadOS or macOS app end to end with an AI agent, from idea to App Store to later updates. Routes to the right phase skill (app-idea, app-design, app-build, app-engagement, app-ship, app-grow) and sets the working rules for agentic development with Xcode, SwiftUI or Expo. Use when someone wants to build, plan, continue or improve an Apple app, especially a beginner or intermediate builder.
 ---
 
 # Apple App Playbook
 
-A playbook for building apps that feel at home on Apple platforms. Apply it while you plan, build, and review. It is guidance, not a formula: principles can pull against each other, and you choose the best trade-off for the person using the app.
+A step-by-step playbook for building an Apple app with an agent, from first idea to shipped app to the next update. It is written for beginner and intermediate builders: explain what you are doing in plain language, one step at a time, and teach the concept the first time it appears.
 
-## How to use this skill
+## The lifecycle
 
-1. **Before building a feature:** run the *Purpose check* below. If the feature has no clear purpose, say so and propose cutting or shrinking it.
-2. **While building:** follow the build rules. Prefer system components, SF Symbols, Dynamic Type, semantic colors, and standard navigation over custom ones.
-3. **Before calling a screen or feature done:** run the *Review checklist* and fix what fails.
-4. For detail and code, read only the reference that fits the task:
+Find where the person is, then load that phase's skill. Most projects move through these in order and loop back to Build after each launch.
 
-| Read | When |
-|---|---|
-| `references/design-principles.md` | Deciding what to build, weighing trade-offs (WWDC26 "Principles of great design") |
-| `references/design-foundations.md` | Structuring a new app or screen: information architecture, navigation, content, visual design (WWDC25 "Design foundations from idea to interface") |
-| `references/navigation-and-layout.md` | Choosing tab bar, split view, stack, sheets, search; size classes |
-| `references/swiftui-patterns.md` | Writing SwiftUI for undo, permissions, toolbars, adaptivity, hierarchy, feedback |
-| `references/accessibility.md` | Any UI work; VoiceOver, Dynamic Type, contrast, motion, testing |
-| `references/liquid-glass.md` | Targeting iOS 26 / macOS 26 or later; bars, toolbars, custom floating controls |
-| `references/app-review.md` | Sign-in, payments, subscriptions, user content, privacy, or preparing to submit |
+| Phase | Skill | Done when |
+|---|---|---|
+| 1. Idea and validation | `app-idea` | One-sentence promise, a target user, 3–5 competitors studied, a feature list cut to the core, one metric to move |
+| 2. Design and prototype | `app-design` | Structure and navigation decided, 10 directions explored, one chosen, clickable prototype with realistic data |
+| 3. Build | `app-build` | Core flow works on a real iPhone, data saved, tests pass, code in Git |
+| 4. Onboarding, paywall, retention | `app-engagement` | First session reaches the "aha" moment fast; pricing and paywall are honest and tested |
+| 5. Ship | `app-ship` | Build in TestFlight, listing complete, submitted for review |
+| 6. Grow and update | `app-grow` | Metrics reviewed, real users watched, next version planned |
 
-## Purpose check (every new feature)
+If the person is unsure where to start, ask what they have today (an idea, a design, code, a live app) and map it to a phase.
 
-- What does this let a person do that matters to them?
-- What does it cost them in time, attention, and trust?
-- What can be left out? Choosing what to build is mostly choosing what not to build.
+## Working rules for agentic development
 
-## Three questions (every screen)
+These apply in every phase. They come from Apple's "Agentic coding practice" series and from builders who ship.
 
-From the top down, each screen must answer: **Where am I? What can I do? Where can I go from here?** A real title comes first (not a menu or logo), actions are visible, and next steps are obvious.
+1. **Plan before building.** For any feature, write down: what it is, what it is not, why it matters, and how we will know it is done and correct. Ask the person multiple-choice questions to fill gaps instead of guessing. Get a go-ahead before building large pieces.
+2. **Use Git from the first minute.** Commit after each working step with a clear message. Git is the undo button for agent work and a record of decisions. Never commit secrets.
+3. **Keep changes reviewable.** Aim for changes about the size a person could review in one sitting. Split large work into steps.
+4. **Remember the project in files, not in chat.** Keep `AGENTS.md` (or `CLAUDE.md`) to 3–5 sentences: what the app is, who it is for, and the stack. Keep plans and decisions in `docs/` as short Markdown files, and delete ones that no longer apply.
+5. **Validate continuously.** Build often, render SwiftUI previews, run tests, and run the app on a simulator or device. Prefer guardrails that fail early: unit tests, types that make wrong states impossible, Swift concurrency checks.
+6. **Stay connected to the result.** Show the person what changed (screenshots, a short summary, the diff) after each step. If you and the person start going back and forth on the same problem, stop: write a short notes file, start fresh, and re-plan.
+7. **Name things precisely.** Use HIG names for UI (tab bar, toolbar, sheet, list, navigation stack) and consistent screen names, so feedback is unambiguous.
+8. **Explain like a teacher.** When you add a database, API key, entitlement, certificate or build setting for the first time, explain in one or two sentences what it is and why it is needed.
 
-## Build rules
+## Work alongside Xcode and Apple's tools
 
-**Structure and navigation**
-- Before building, list every feature, imagine real use, then cut, rename and group. Tabs come from that grouping.
-- Tab bar: only essential sections, explicit labels, SF Symbols. Tabs navigate; they never trigger actions (put "Add" in the toolbar of the screen it belongs to).
-- Every screen has a toolbar with its title, its few essential actions, and back navigation when pushed.
-- Show a little, reveal more (progressive disclosure). Use lists for structured info, collections for visual items. Group large sets by time, progress or patterns.
+This playbook covers process and product judgment. Use Apple's own tools for building and checking:
 
-**Agency**
-- Let people start using the app right away. No forced tours or locked paths.
-- Make every change undoable where possible (`UndoManager`, undo toasts, Recently Deleted).
-- Confirm only destructive or hard-to-reverse actions (`.confirmationDialog`, destructive role). Do not interrupt for routine actions.
+- **Xcode's MCP server** gives agents live diagnostics, builds, tests, SwiftUI preview rendering and documentation search. Turn it on in Xcode's settings, then connect your agent (for example `claude mcp add --transport stdio xcode -- xcrun mcpbridge`, or the equivalent for your tool). Check Apple's current documentation for the exact steps for your Xcode version.
+- **Apple's agent skills** ship with Xcode (for example the App Resizability skill). Export them for your agent with `xcrun agent skills export --output-dir <your skills folder>` and use them for the platform-specific work they cover.
+- **Simulator and device**: test on the iPhone models you support, including new form factors such as iPhone Duo.
+- **Expo projects** use EAS Build for development builds and store builds; see `app-build`.
 
-**Responsibility**
-- Ask for permissions (location, camera, contacts, notifications, tracking) at the moment the feature needs them, never at launch.
-- Ask only for data the feature needs. Explain why in the purpose string and in the UI before the system prompt.
-- For each feature, ask: how could this be misused, who could be harmed, and how do we prevent it?
-- AI features: assume the model can be wrong. Add guardrails for safety-critical output (allergies, health, money, legal), plus previews, confirmations, and disclaimers. Cut the feature if the risk outweighs the value.
+Prefer Apple's skill or documentation when it covers a task directly; use this playbook for the decisions around it.
 
-**Familiarity**
-- Use standard metaphors and SF Symbols for their standard meaning (trash = delete, square.and.arrow.up = share). Never repurpose a well-known symbol.
-- Things that look the same behave the same. Keep actions in consistent places across screens and devices.
-- Use platform conventions: `NavigationStack`/`NavigationSplitView`, toolbars, tab bars, menus, swipe actions, keyboard shortcuts on Mac/iPad.
+## Defaults for beginners
 
-**Flexibility**
-- Design per device: quick touch interactions on iPhone, deep workflows and precise pointer and menu control on Mac, glanceable on Watch.
-- Support Dynamic Type, VoiceOver labels, Reduce Motion, Increase Contrast, dark mode, localization, and right-to-left layouts.
-- Where one layout cannot fit everyone, let people customize (rearrange or hide controls, settings).
-
-**Simplicity**
-- Simple is not minimal. Do not hide core functions behind one menu to look clean.
-- Plain language, no jargon, no redundancy. Fewer steps to finish a task.
-- Strong hierarchy: the most important element on screen is the most obvious one (order, spacing, contrast).
-- Add context when it helps a decision (for example, elapsed and remaining time on a player).
-
-**Craft**
-- Instant feedback on every tap. No jittery scrolling, misaligned icons, or layouts that break on rotation or size change.
-- System text styles, semantic colors (`label`, `systemBackground`…) that adapt to light, dark and contrast, crisp icons, fluid animations. Brand color goes in imagery and accents only.
-- Text over images gets a gradient or blur for legibility. The squint test: the most important element draws the eye first.
-- Rely on well-maintained, secure SDKs.
-- Keep evolving: adopt new OS features and hardware when they serve the app.
-
-**Delight**
-- Pick the feeling you want people to have (calm, confident, excited) and reinforce it everywhere.
-- Delight comes from getting the other principles right, not from confetti added at the end.
-
-## Review checklist
-
-- [ ] Every feature on screen has a clear purpose; nothing is there "just because".
-- [ ] Each screen answers where am I, what can I do, where can I go.
-- [ ] Tabs only navigate; each screen has a real title and only essential toolbar actions.
-- [ ] Large content sets are grouped and progressively disclosed.
-- [ ] People can reach the core task without a forced flow.
-- [ ] Destructive actions are confirmed or undoable; routine actions are not interrupted.
-- [ ] Permissions are requested in context, with a clear reason, and only when needed.
-- [ ] Misuse and harm cases considered; AI output has safeguards.
-- [ ] Standard symbols and patterns used for standard actions.
-- [ ] Same-looking elements behave the same; placement is consistent.
-- [ ] Layout adapts to each target device, size class, and orientation.
-- [ ] Dynamic Type, VoiceOver, dark mode, contrast, and localization checked.
-- [ ] Copy is plain and short; the primary action is the most prominent.
-- [ ] Feedback is immediate; animations are smooth; nothing misaligned.
-- [ ] The intended feeling of the app comes through.
-
-## Sources
-
-- Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/
-- WWDC26, "Principles of great design": https://www.youtube.com/watch?v=Xa9L2yx_QH8
-- WWDC25, "Design foundations from idea to interface": https://www.youtube.com/watch?v=dGcqqA3Sl-o
-- App Store Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- Native app: **SwiftUI + SwiftData**, built in Xcode, targeting the current iOS version minus one (check Apple's adoption numbers). Choose **Expo (React Native)** only if the person already knows JavaScript or needs Android too.
+- Start with the iPhone only. Add iPad, Mac or widgets in a later version.
+- One core action, done in one or two taps. Everything else waits.
+- Ship a small version 1.0, then improve from real usage.
