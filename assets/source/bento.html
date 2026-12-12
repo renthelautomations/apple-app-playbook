@@ -5,8 +5,8 @@
 <html><head><meta charset="utf-8">
 <style>
 :root{--blue:#0a84ff;--purple:#bf5af2;--orange:#ff9f0a;--green:#30d158;--pink:#ff375f;--teal:#64d2ff;--indigo:#5e5ce6}
-body.dark{--bg:#000;--tile:#161618;--tile2:#1f1f22;--line:rgba(255,255,255,.08);--text:#f5f5f7;--sub:#8e8e93;--chip:rgba(255,255,255,.08)}
-body.light{--bg:#f5f5f7;--tile:#ffffff;--tile2:#f2f2f5;--line:rgba(0,0,0,.07);--text:#1d1d1f;--sub:#6e6e73;--chip:rgba(0,0,0,.05)}
+body.dark{--bg:#0d1117;--tile:#161618;--tile2:#1f1f22;--line:rgba(255,255,255,.08);--text:#f5f5f7;--sub:#8e8e93;--chip:rgba(255,255,255,.08)}
+body.light{--bg:#ffffff;--tile:#f5f5f7;--tile2:#f2f2f5;--line:rgba(0,0,0,.07);--text:#1d1d1f;--sub:#6e6e73;--chip:rgba(0,0,0,.05)}
 *{margin:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .grid{width:1600px;height:1000px;padding:40px;display:grid;gap:16px;
@@ -183,5 +183,5 @@ body.social .st span{display:none}
 </div>
 
 </div>
-<script>document.body.className=(location.hash.slice(1)||'dark').replace('-',' ')</script>
+<style>body.social{--bg:#000}</style><script>document.body.className=(location.hash.slice(1)||'dark').replace('-',' ')</script>
 </body></html>
