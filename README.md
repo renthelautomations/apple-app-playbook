@@ -10,6 +10,12 @@ Apple App Playbook is an [Agent Skill](https://agentskills.io) for Claude Code, 
 
 Install it once. The agent uses it every time you work on an Apple app.
 
+```bash
+npx skills add renthelautomations/apple-app-playbook
+```
+
+Using Claude Code or Codex? See [Quick start](#quick-start) for other ways to install.
+
 ---
 
 ## Why
@@ -23,6 +29,47 @@ AI agents write Swift that compiles and runs. The result often still feels wrong
 - Features get added because they're possible, not because people need them.
 
 This skill gives the agent clear rules and a review checklist, so these problems get caught before you ship.
+
+### Example: a weather app asks for location
+
+**Without the skill**, the prompt appears at launch, before people have seen anything:
+
+```swift
+@main
+struct WeatherApp: App {
+    let locationManager = CLLocationManager()
+
+    init() {
+        locationManager.requestWhenInUseAuthorization()
+    }
+
+    var body: some Scene {
+        WindowGroup { ContentView() }
+    }
+}
+```
+
+**With the skill**, the app explains what it gets from location access, and asks only when the person chooses to use it:
+
+```swift
+struct ForecastView: View {
+    @State private var location = LocationModel() // wraps CLLocationManager
+
+    var body: some View {
+        if location.isAuthorized {
+            LocalForecast()
+        } else {
+            ContentUnavailableView {
+                Label("See Your Local Forecast", systemImage: "location")
+            } description: {
+                Text("Your location is used only to show the weather where you are.")
+            } actions: {
+                Button("Use My Location") { location.requestAccess() }
+            }
+        }
+    }
+}
+```
 
 ## Quick start
 
