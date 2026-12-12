@@ -1,10 +1,16 @@
-# Apple App Playbook
+<h1 align="center">Apple App Playbook</h1>
 
-![Apple App Playbook: teach your AI coding agent to build apps that feel like they belong on Apple platforms](assets/social-preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <img alt="Apple App Playbook: an Agent Skills plugin with six phases (Idea, Design, Build, Engage, Ship, Grow), a review checklist, Live Activities, honest paywalls and growth analytics" src="assets/hero-light.png">
+</picture>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-black.svg)](https://agentskills.io)
-[![Release](https://img.shields.io/github/v/release/renthelautomations/apple-app-playbook)](https://github.com/renthelautomations/apple-app-playbook/releases)
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0a84ff?style=flat-square"></a>
+  <a href="https://agentskills.io"><img alt="Format: Agent Skills" src="https://img.shields.io/badge/format-Agent%20Skills-bf5af2?style=flat-square"></a>
+  <a href="https://github.com/renthelautomations/apple-app-playbook/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/renthelautomations/apple-app-playbook?style=flat-square&color=30d158"></a>
+  <img alt="Works with Claude Code, Codex and Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor-ff9f0a?style=flat-square">
+</p>
 
 **Build an Apple app with your AI agent, from first idea to App Store to version 2.**
 
