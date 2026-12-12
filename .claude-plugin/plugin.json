@@ -1,7 +1,7 @@
 {
   "name": "apple-app-playbook",
   "description": "Design and build guidance for Apple platform apps, based on Apple's design principles and HIG.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "renthelautomations" },
   "repository": "https://github.com/renthelautomations/apple-app-playbook",
   "license": "MIT"

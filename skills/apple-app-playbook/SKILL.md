@@ -1,6 +1,6 @@
 ---
 name: apple-app-playbook
-description: Design and build guidance for apps on Apple platforms (iOS, iPadOS, macOS, watchOS, tvOS, visionOS). Use when planning, building, reviewing, or polishing an Apple app or any SwiftUI/UIKit/AppKit interface, including features, onboarding, permissions, navigation, destructive actions, AI features, accessibility, and UI polish.
+description: Design and build guidance for apps on Apple platforms (iOS, iPadOS, macOS, watchOS, tvOS, visionOS). Use when planning, building, reviewing, or polishing an Apple app or any SwiftUI/UIKit/AppKit interface, including features, information architecture, onboarding, permissions, navigation, tab bars, toolbars, Liquid Glass, App Store review, destructive actions, AI features, accessibility, and UI polish.
 ---
 
 # Apple App Playbook
@@ -12,8 +12,17 @@ A playbook for building apps that feel at home on Apple platforms. Apply it whil
 1. **Before building a feature:** run the *Purpose check* below. If the feature has no clear purpose, say so and propose cutting or shrinking it.
 2. **While building:** follow the build rules. Prefer system components, SF Symbols, Dynamic Type, semantic colors, and standard navigation over custom ones.
 3. **Before calling a screen or feature done:** run the *Review checklist* and fix what fails.
-4. For detail and examples, read the files in `references/`:
-   - `references/design-principles.md`: the eight design principles (WWDC26, "Principles of great design").
+4. For detail and code, read only the reference that fits the task:
+
+| Read | When |
+|---|---|
+| `references/design-principles.md` | Deciding what to build, weighing trade-offs (WWDC26 "Principles of great design") |
+| `references/design-foundations.md` | Structuring a new app or screen: information architecture, navigation, content, visual design (WWDC25 "Design foundations from idea to interface") |
+| `references/navigation-and-layout.md` | Choosing tab bar, split view, stack, sheets, search; size classes |
+| `references/swiftui-patterns.md` | Writing SwiftUI for undo, permissions, toolbars, adaptivity, hierarchy, feedback |
+| `references/accessibility.md` | Any UI work; VoiceOver, Dynamic Type, contrast, motion, testing |
+| `references/liquid-glass.md` | Targeting iOS 26 / macOS 26 or later; bars, toolbars, custom floating controls |
+| `references/app-review.md` | Sign-in, payments, subscriptions, user content, privacy, or preparing to submit |
 
 ## Purpose check (every new feature)
 
@@ -21,7 +30,17 @@ A playbook for building apps that feel at home on Apple platforms. Apply it whil
 - What does it cost them in time, attention, and trust?
 - What can be left out? Choosing what to build is mostly choosing what not to build.
 
+## Three questions (every screen)
+
+From the top down, each screen must answer: **Where am I? What can I do? Where can I go from here?** A real title comes first (not a menu or logo), actions are visible, and next steps are obvious.
+
 ## Build rules
+
+**Structure and navigation**
+- Before building, list every feature, imagine real use, then cut, rename and group. Tabs come from that grouping.
+- Tab bar: only essential sections, explicit labels, SF Symbols. Tabs navigate; they never trigger actions (put "Add" in the toolbar of the screen it belongs to).
+- Every screen has a toolbar with its title, its few essential actions, and back navigation when pushed.
+- Show a little, reveal more (progressive disclosure). Use lists for structured info, collections for visual items. Group large sets by time, progress or patterns.
 
 **Agency**
 - Let people start using the app right away. No forced tours or locked paths.
@@ -52,7 +71,8 @@ A playbook for building apps that feel at home on Apple platforms. Apply it whil
 
 **Craft**
 - Instant feedback on every tap. No jittery scrolling, misaligned icons, or layouts that break on rotation or size change.
-- System fonts, semantic colors that adapt to light and dark, crisp icons, fluid animations.
+- System text styles, semantic colors (`label`, `systemBackground`…) that adapt to light, dark and contrast, crisp icons, fluid animations. Brand color goes in imagery and accents only.
+- Text over images gets a gradient or blur for legibility. The squint test: the most important element draws the eye first.
 - Rely on well-maintained, secure SDKs.
 - Keep evolving: adopt new OS features and hardware when they serve the app.
 
@@ -63,6 +83,9 @@ A playbook for building apps that feel at home on Apple platforms. Apply it whil
 ## Review checklist
 
 - [ ] Every feature on screen has a clear purpose; nothing is there "just because".
+- [ ] Each screen answers where am I, what can I do, where can I go.
+- [ ] Tabs only navigate; each screen has a real title and only essential toolbar actions.
+- [ ] Large content sets are grouped and progressively disclosed.
 - [ ] People can reach the core task without a forced flow.
 - [ ] Destructive actions are confirmed or undoable; routine actions are not interrupted.
 - [ ] Permissions are requested in context, with a clear reason, and only when needed.
@@ -79,3 +102,5 @@ A playbook for building apps that feel at home on Apple platforms. Apply it whil
 
 - Apple Human Interface Guidelines: https://developer.apple.com/design/human-interface-guidelines/
 - WWDC26, "Principles of great design": https://www.youtube.com/watch?v=Xa9L2yx_QH8
+- WWDC25, "Design foundations from idea to interface": https://www.youtube.com/watch?v=dGcqqA3Sl-o
+- App Store Review Guidelines: https://developer.apple.com/app-store/review/guidelines/

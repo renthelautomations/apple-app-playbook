@@ -1,10 +1,10 @@
 # Apple App Playbook
 
-**Teach your AI coding agent to build apps that feel like they belong on Apple platforms.**
+![Apple App Playbook: teach your AI coding agent to build apps that feel like they belong on Apple platforms](assets/social-preview.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/format-Agent%20Skill-black.svg)](https://agentskills.io)
-![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20tvOS%20%7C%20visionOS-lightgrey.svg)
+[![Release](https://img.shields.io/github/v/release/renthelautomations/apple-app-playbook)](https://github.com/renthelautomations/apple-app-playbook/releases)
 
 Apple App Playbook is an [Agent Skill](https://agentskills.io) for Claude Code, Codex, Cursor and any other agent that supports skills. While the agent plans, builds and reviews your iOS, iPadOS, macOS, watchOS, tvOS or visionOS app, it applies Apple's design principles and Human Interface Guidelines (HIG).
 
@@ -150,9 +150,23 @@ The skill has three parts:
 
 1. **Purpose check.** Run before building any feature: what it gives people, what it costs them, and what to leave out.
 2. **Build rules.** Concrete, platform-specific rules for each principle.
-3. **Review checklist.** 12 items to check before calling a screen or feature done.
+3. **Review checklist.** 15 items to check before calling a screen or feature done.
 
-It follows Apple's eight design principles:
+The agent also reads focused references, only when the task needs them:
+
+| Reference | Covers |
+|---|---|
+| [Design principles](skills/apple-app-playbook/references/design-principles.md) | The eight principles from WWDC26 "Principles of great design" |
+| [Design foundations](skills/apple-app-playbook/references/design-foundations.md) | Information architecture, navigation, content and visual design, from WWDC25 |
+| [Navigation and layout](skills/apple-app-playbook/references/navigation-and-layout.md) | Tab bars, split views, sheets, search, size classes |
+| [SwiftUI patterns](skills/apple-app-playbook/references/swiftui-patterns.md) | Copyable code for undo, permissions, toolbars, adaptivity and feedback |
+| [Accessibility](skills/apple-app-playbook/references/accessibility.md) | VoiceOver, Dynamic Type, contrast, motion, and how to test |
+| [Liquid Glass](skills/apple-app-playbook/references/liquid-glass.md) | Adopting the iOS 26 / macOS 26 design system the right way |
+| [App Review red flags](skills/apple-app-playbook/references/app-review.md) | Common App Store rejection reasons to prevent while building |
+
+See a full sample review in [examples/review-records-screen.md](examples/review-records-screen.md).
+
+Every rule ties back to Apple's eight design principles:
 
 | Principle | In one line |
 |---|---|
@@ -175,22 +189,29 @@ Agent Skills load in stages to keep your context small:
 
 ```
 apple-app-playbook/
-├── .claude-plugin/          # Claude Code plugin + marketplace manifests
+├── .claude-plugin/              # Claude Code plugin + marketplace manifests
+├── examples/                    # Sample reviews produced with the skill
 └── skills/apple-app-playbook/
-    ├── SKILL.md             # Purpose check, build rules, review checklist
-    └── references/
-        └── design-principles.md   # WWDC26 "Principles of great design" notes
+    ├── SKILL.md                 # Three questions, purpose check, build rules, checklist
+    └── references/              # Loaded on demand
+        ├── design-principles.md
+        ├── design-foundations.md
+        ├── navigation-and-layout.md
+        ├── swiftui-patterns.md
+        ├── accessibility.md
+        ├── liquid-glass.md
+        └── app-review.md
 ```
 
 ## Contributing
 
-More guidance will be added over time: WWDC sessions, HIG topics, and platform-specific patterns. Pull requests are welcome.
+More guidance is added over time: WWDC sessions, HIG topics, and platform-specific patterns. Pull requests are welcome.
 
 To add a new source:
 
 1. Add one file to `skills/apple-app-playbook/references/` for each session or topic.
 2. Write it in your own words. Do not paste transcripts or copy Apple's text. Link the original source at the top.
-3. List the file under "How to use this skill" in `SKILL.md`.
+3. Add the file to the reference table in `SKILL.md`, with when to read it.
 4. If it adds a must-follow rule, add the rule to the build rules or the review checklist in `SKILL.md`. Keep `SKILL.md` short, and put detail in `references/`.
 5. Bump `version` in `.claude-plugin/plugin.json`.
 
@@ -198,6 +219,8 @@ To add a new source:
 
 - [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 - [WWDC26: Principles of great design](https://www.youtube.com/watch?v=Xa9L2yx_QH8)
+- [WWDC25: Design foundations from idea to interface](https://www.youtube.com/watch?v=dGcqqA3Sl-o)
+- [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
 ## License
 
