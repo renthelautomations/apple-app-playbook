@@ -1,6 +1,9 @@
 {
   "name": "apple-app-playbook",
-  "owner": { "name": "renthelautomations" },
+  "description": "Build Apple apps end to end with an AI agent, from idea to App Store to updates.",
+  "owner": {
+    "name": "renthelautomations"
+  },
   "plugins": [
     {
       "name": "apple-app-playbook",
