@@ -1,0 +1,11 @@
+{
+  "name": "apple-app-playbook",
+  "owner": { "name": "renthelautomations" },
+  "plugins": [
+    {
+      "name": "apple-app-playbook",
+      "source": "./",
+      "description": "Design and build guidance for Apple platform apps, based on Apple's design principles and HIG."
+    }
+  ]
+}
